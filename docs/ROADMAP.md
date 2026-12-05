@@ -36,13 +36,13 @@ The training code includes a Decision Tree baseline, Random Forest, stratified 8
 
 Train and evaluate selected vegetables using lag and calendar features, chronological splits and a previous-observation baseline. Forecasting is recursive for up to seven future calendar days.
 
-**Status:** Model pipeline, chronological one-step backtest, recursive seven-day inference, training command and tests are implemented. CI now executes the full multi-commodity training script for all selected Kalimati grades and saves evaluation metrics as a workflow artifact. The pipeline selects Random Forest only when it beats the persistence baseline on validation; otherwise it serves the baseline. The current evaluation selected the persistence baseline for all four grades; measured results are recorded in `backend/reports/price_model_evaluation.md`. Add a genuine seven-day rolling-origin backtest before accepting seven-day forecast quality. Available selected price history ends on 2021-05-13.
+**Status:** Model pipeline, chronological one-step backtest, recursive seven-day inference, training command and tests are implemented. CI executes the multi-commodity training script. The pipeline selects Random Forest only when it beats the persistence baseline on validation; otherwise it selects the baseline. The current evaluation selected the persistence baseline for all four grades. Add a genuine seven-day rolling-origin backtest before accepting seven-day forecast quality. The committed selected price history ends on 2021-05-13.
 
 ## Phase 5 - Backend and database
 
 Build the API, PostgreSQL schema/migrations, authentication, recommendation history and admin upload/evaluation tools.
 
-**Status:** PostgreSQL foundation merged in PR #12, authentication in PR #13, and authenticated crop recommendation endpoint in PR #14. The authenticated, owner-scoped, paginated recommendation-history endpoint is now implemented on `phase5/recommendation-history-api`, with tests for authentication, account isolation, ordering and pagination; it remains subject to CI and PR review before merge. Price history/forecast APIs, current price-data ingestion, email ownership verification, password reset and admin model-management APIs remain pending. API availability does not certify agronomic accuracy.
+**Status:** PostgreSQL foundation (PR #12), authentication (PR #13), crop recommendation (PR #14) and authenticated farmer history (PR #16) are merged. This branch implements validated administrator CSV ingestion, public vegetable listing/history APIs and a persisted forecast API. The CSV importer validates the complete upload before insertion, stores provenance/checksum, skips identical rows and rejects conflicts rather than overwriting. Forecasts use the explicit persistence baseline and are disabled when the latest source observation is more than 30 days old. This branch remains subject to CI and PR review. Email verification, password reset and model-management/retraining APIs remain pending.
 
 ## Phase 6 - Frontend
 
@@ -64,10 +64,10 @@ Prepare SRS, UML/DFD/ERD, model report, test report, user/deployment guide, APA 
 
 ## Known release blockers
 
-- Daily Kalimati price data is historical and ends on 2021-05-13; do not present forecasts as current market guidance.
+- Daily Kalimati price data is historical and ends on 2021-05-13. The forecast endpoint refuses to forecast from stale data; do not present these historical records as live market prices.
 - The crop benchmark is not verified Nepal-specific field data.
 - The price model has not yet passed a seven-day rolling-origin evaluation across all supported commodities.
-- Frontend, price endpoints, CSV import, email verification, password reset, admin management and deployment are not implemented.
+- Frontend, email verification, password reset, admin model management and deployment are not implemented.
 - Public production launch requires operational controls including rate limiting, account recovery, secret management, HTTPS, backups and monitoring.
 
 ## GitHub routine

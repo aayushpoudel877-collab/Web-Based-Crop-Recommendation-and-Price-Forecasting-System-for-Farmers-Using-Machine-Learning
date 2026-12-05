@@ -60,6 +60,10 @@ python -m scripts.prepare_kalimati_dataset
 
 The script writes cleaned, excluded-non-kg and rejected-row CSVs plus source/output SHA-256 metadata. Review its report before using the output for modelling.
 
+## Import verified market observations into the application
+
+See [Kalimati price data import guide](../docs/PRICE_DATA_IMPORT.md) for the exact CSV schema, source checks, administrator upload endpoint, idempotency rules and stale-forecast safeguards. The import API accepts normalized CSV only; it does not fetch or certify a current data source.
+
 ## Reproduce and validate
 
 From `backend/`:

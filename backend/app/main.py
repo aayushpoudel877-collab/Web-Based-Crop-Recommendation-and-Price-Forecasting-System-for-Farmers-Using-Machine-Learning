@@ -9,7 +9,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
-from app.api.routes import admin, auth, crop, history
+from app.api.routes import admin, auth, crop, history, prices
 from app.db.session import get_db
 
 
@@ -44,6 +44,7 @@ app.include_router(auth.router, prefix="/api/v1")
 app.include_router(admin.router, prefix="/api/v1")
 app.include_router(crop.router, prefix="/api/v1")
 app.include_router(history.router, prefix="/api/v1")
+app.include_router(prices.router, prefix="/api/v1")
 
 
 @app.get("/api/v1/health/ready", tags=["system"])

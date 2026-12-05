@@ -2,9 +2,14 @@
 
 ## Unreleased
 
+- Add administrator-only Kalimati CSV ingestion with strict schema, unit/date/decimal validation, source checksums, idempotent imports, conflict rejection and audit logging.
+- Add database-backed vegetable/grade discovery and paginated historical price APIs.
+- Add persisted recursive price forecast runs and points using the currently selected previous-observation baseline.
+- Refuse price forecasts when the latest observation is more than 30 days old; committed Kalimati daily history ends in 2021 and must not be represented as current.
+- Add tests for malformed uploads, duplicate/conflicting records, role enforcement, price history and stale forecast protection.
+- Add an exact normalized CSV upload contract and update API/roadmap documentation.
 - Add an authenticated, owner-scoped and paginated crop recommendation history endpoint.
 - Add isolated API tests for authentication, farmer data isolation, newest-first ordering and pagination.
-- Document the recommendation history API and update the Phase 5 roadmap.
 - Reject NaN and infinite crop recommendation inputs.
 - Select the price forecasting serving model using validation-only comparison with a persistence baseline; use the baseline when the Random Forest does not beat it.
 - Record per-feature training-domain ranges in the crop model manifest and reject requests outside those observed ranges.

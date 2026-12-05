@@ -1,1 +1,1 @@
-date,vegetable,price_npr_per_kg,market,source
+commodity,date,unit,minimum_npr,maximum_npr,average_npr,grade,source_record_id
